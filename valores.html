@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valores | Ana Beauty Salon</title>
+<meta name="description" content="Tabela de valores do Ana Beauty Salon: estética facial e corporal, micropigmentação, depilação, massagens e terapias em Toyohashi, Aichi.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F1E9;--cream-2:#EFE7DB;--ink:#2B2520;--wine:#4A2A33;--wine-soft:#6B4049;
+    --gold:#B38B59;--gold-light:#CBA978;--blush:#EADCD4;--line:rgba(179,139,89,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);font-weight:300;line-height:1.7;letter-spacing:.2px;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.15;letter-spacing:.5px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:18px}
+  .eyebrow::before{content:"";display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+  .eyebrow.center::after{content:"";display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin-left:14px}
+
+  .btn{display:inline-block;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;padding:16px 36px;border:1px solid var(--wine);background:var(--wine);color:var(--cream);transition:.4s;cursor:pointer}
+  .btn:hover{background:transparent;color:var(--wine)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn.gold:hover{background:transparent;color:var(--gold)}
+  .btn.ghost{background:transparent;color:var(--wine)}
+  .btn.ghost:hover{background:var(--wine);color:var(--cream)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:100;background:rgba(246,241,233,.95);backdrop-filter:blur(8px);padding:16px 0;box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:2px;color:var(--wine)}
+  .logo span{color:var(--gold);font-style:italic}
+  .logo small{display:block;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-top:-2px;font-weight:400;font-family:'Jost',sans-serif}
+  .back{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--wine);display:flex;align-items:center;gap:8px}
+  .back:hover{color:var(--gold)}
+
+  /* HEADER PRICE */
+  .price-hero{background:linear-gradient(135deg,#efe3da,#e4d0c9);text-align:center;padding:90px 0 70px}
+  .price-hero h1{font-size:clamp(44px,6vw,76px);color:var(--wine)}
+  .price-hero h1 em{color:var(--gold);font-style:italic}
+  .price-hero p{color:var(--wine-soft);max-width:520px;margin:16px auto 0}
+
+  /* PRICE BODY */
+  .price-body{padding:80px 0 60px}
+  .cat-grid{columns:2;column-gap:30px}
+  .price-card{background:#fff;border:1px solid var(--line);padding:34px 32px;margin:0 0 30px;break-inside:avoid}
+  .price-card h3{font-size:25px;color:var(--wine);margin-bottom:4px;display:flex;align-items:center;gap:12px}
+  .price-card h3::before{content:"";width:22px;height:1px;background:var(--gold);flex-shrink:0}
+  .price-card .pc-sub{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:0 0 20px;padding-left:34px}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);gap:14px}
+  .price-row:last-child{border-bottom:none}
+  .price-row .pr-name{font-size:14.5px;color:var(--ink)}
+  .price-row .pr-name small{display:block;font-size:11.5px;color:var(--wine-soft);font-weight:300;font-style:italic}
+  .price-row .pr-val{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);white-space:nowrap;font-style:italic}
+  .cat-note{font-size:12.5px;color:var(--wine-soft);font-style:italic;margin:4px 0 0;padding-left:34px;line-height:1.5}
+
+  .pay-note{max-width:620px;margin:20px auto 0;text-align:center;background:var(--blush);border:1px dashed var(--gold);padding:24px 30px;border-radius:3px}
+  .pay-note .pn-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--wine);margin-bottom:6px}
+  .pay-note p{font-size:13.5px;color:var(--wine-soft)}
+
+  /* CTA */
+  .cta{background:var(--wine);color:var(--cream);text-align:center;padding:80px 0}
+  .cta h2{font-size:clamp(32px,4.5vw,52px);color:var(--cream);margin-bottom:14px}
+  .cta h2 em{color:var(--gold-light);font-style:italic}
+  .cta p{color:rgba(246,241,233,.72);max-width:480px;margin:0 auto 34px}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--cream);padding:50px 0;text-align:center}
+  .foot-logo{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:2px}
+  .foot-logo span{color:var(--gold-light);font-style:italic}
+  .foot-bottom{margin-top:22px;font-size:12px;color:rgba(246,241,233,.5)}
+  .foot-bottom a{color:var(--gold-light)}
+
+  .wa-float{position:fixed;bottom:26px;right:26px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.3s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  @media(max-width:860px){
+    .cat-grid{columns:1}
+    .price-hero{padding:60px 0 50px}
+    .price-body{padding:50px 0 40px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">Ana <span>Beauty</span><small>Estética e Terapias</small></a>
+    <a href="index.html" class="back">← Voltar ao site</a>
+  </div>
+</header>
+
+<section class="price-hero">
+  <div class="wrap">
+    <span class="eyebrow center">Investimento</span>
+    <h1>Tabela de <em>Valores</em></h1>
+    <p>Conheça os tratamentos e as terapias que ofereço no Ana Beauty, com seus respectivos valores. Se tiver dúvidas, estou à disposição para orientar você pelo WhatsApp.</p>
+  </div>
+</section>
+
+<section class="price-body">
+  <div class="wrap">
+    <div class="cat-grid">
+
+      <div class="price-card">
+        <h3>Sobrancelhas e Cílios</h3>
+        <div class="pc-sub">Design, henna e lash lifting</div>
+        <div class="price-row"><div class="pr-name">Design de sobrancelhas</div><div class="pr-val">¥ 2.500</div></div>
+        <div class="price-row"><div class="pr-name">Lash lifting</div><div class="pr-val">¥ 4.000</div></div>
+        <div class="price-row"><div class="pr-name">Sobrancelha e henna</div><div class="pr-val">¥ 4.000</div></div>
+        <div class="price-row"><div class="pr-name">Sobrancelha e Lash lifting</div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Sobrancelha e henna / Lash lifting</div><div class="pr-val">¥ 7.000</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Limpeza de Pele</h3>
+        <div class="pc-sub">Facial</div>
+        <div class="price-row"><div class="pr-name">Limpeza simples</div><div class="pr-val">¥ 7.000</div></div>
+        <div class="price-row"><div class="pr-name">Limpeza de pele</div><div class="pr-val">¥ 8.000</div></div>
+        <div class="price-row"><div class="pr-name">Limpeza de pele com extração</div><div class="pr-val">¥ 10.000</div></div>
+        <div class="price-row"><div class="pr-name">Limpeza de pele com peeling de CO₂</div><div class="pr-val">¥ 12.000</div></div>
+        <div class="price-row"><div class="pr-name">Limpeza de pele com peeling ácido</div><div class="pr-val">¥ 12.000</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Tratamentos Faciais e Combos</h3>
+        <div class="pc-sub">Área dos olhos, pescoço e colo</div>
+        <div class="price-row"><div class="pr-name">Tratamento para a área dos olhos</div><div class="pr-val">¥ 3.000</div></div>
+        <div class="price-row"><div class="pr-name">Tratamento para o pescoço e o colo</div><div class="pr-val">¥ 4.000</div></div>
+        <div class="price-row"><div class="pr-name">Combo com Head Spa</div><div class="pr-val">¥ 3.000</div></div>
+        <div class="price-row"><div class="pr-name">Combo com tratamento do pescoço e do colo</div><div class="pr-val">¥ 4.000</div></div>
+        <div class="price-row"><div class="pr-name">Combo com tratamento da área dos olhos</div><div class="pr-val">¥ 2.000</div></div>
+        <div class="price-row"><div class="pr-name">Aplicação de enzima na papada</div><div class="pr-val">¥ 15.000</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Tratamentos Faciais Avançados</h3>
+        <div class="pc-sub">Pele, microagulhamento e ativos</div>
+        <div class="price-row"><div class="pr-name">Acne, manchas, rugas, flacidez, poros e sequelas de acne</div><div class="pr-val">¥ 12.000 a 15.000</div></div>
+        <div class="price-row"><div class="pr-name">Microagulhamento</div><div class="pr-val">¥ 12.000</div></div>
+        <div class="price-row"><div class="pr-name">Pacotes de 3 a 6 sessões</div><div class="pr-val">¥ 24.000 a 60.000</div></div>
+        <div class="price-row"><div class="pr-name">PND / peptídeos</div><div class="pr-val">¥ 20.000</div></div>
+        <div class="price-row"><div class="pr-name">Células-tronco / exossomos</div><div class="pr-val">¥ 30.000</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Tratamentos Corporais</h3>
+        <div class="pc-sub">Aparelhos</div>
+        <div class="price-row"><div class="pr-name">Gordura localizada</div><div class="pr-val">¥ 10.000</div></div>
+        <div class="price-row"><div class="pr-name">Celulite e flacidez</div><div class="pr-val">¥ 10.000</div></div>
+        <div class="price-row"><div class="pr-name">Detox</div><div class="pr-val">¥ 10.000</div></div>
+        <p class="cat-note">Sessões avulsas ou pacotes a partir de 3 sessões. Aparelhos: cavitação, radiofrequência, ultrassom, EMS vácuo, plataforma e manta vibratória.</p>
+      </div>
+
+      <div class="price-card">
+        <h3>Protocolos Personalizados</h3>
+        <div class="pc-sub">Sob medida</div>
+        <div class="price-row"><div class="pr-name">Tratamento localizado<small>pacote de 5 sessões</small></div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Tratamento completo</div><div class="pr-val">¥ 13.000</div></div>
+        <div class="price-row"><div class="pr-name">Tratamento de estrias</div><div class="pr-val">¥ 15.000</div></div>
+        <div class="price-row"><div class="pr-name">Aplicação de enzimas<small>10 mL, a consultar</small></div><div class="pr-val">¥ 20.000</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Massagens e Tratamentos Corporais Manuais</h3>
+        <div class="pc-sub">Relaxamento e modelagem</div>
+        <div class="price-row"><div class="pr-name">Massagem modeladora</div><div class="pr-val">¥ 7.000</div></div>
+        <div class="price-row"><div class="pr-name">Drenagem linfática</div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Pós-operatório</div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Drenagem na gravidez</div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Massagem relaxante com óleo</div><div class="pr-val">¥ 7.000</div></div>
+        <div class="price-row"><div class="pr-name">Massagem relaxante com aromaterapia</div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Massagem relaxante completa<small>inclui Head Spa</small></div><div class="pr-val">¥ 8.000</div></div>
+        <div class="price-row"><div class="pr-name">Head Spa</div><div class="pr-val">¥ 4.000</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Clareamento Íntimo</h3>
+        <div class="pc-sub">Áreas íntimas</div>
+        <div class="price-row"><div class="pr-name">Clareamento de axilas</div><div class="pr-val">¥ 3.000</div></div>
+        <div class="price-row"><div class="pr-name">Microagulhamento de axilas</div><div class="pr-val">¥ 8.000</div></div>
+        <div class="price-row"><div class="pr-name">Rejuvenescimento com clareamento da virilha</div><div class="pr-val">¥ 10.000</div></div>
+        <div class="price-row"><div class="pr-name">Microagulhamento da virilha</div><div class="pr-val">¥ 15.000</div></div>
+        <div class="price-row"><div class="pr-name">Outras áreas<small>avaliação necessária</small></div><div class="pr-val">a consultar</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Micropigmentação</h3>
+        <div class="pc-sub">Sobrancelhas e lábios</div>
+        <div class="price-row"><div class="pr-name">Nano coreana</div><div class="pr-val">¥ 20.000</div></div>
+        <div class="price-row"><div class="pr-name">Microblading</div><div class="pr-val">¥ 35.000</div></div>
+        <div class="price-row"><div class="pr-name">Retoque</div><div class="pr-val">¥ 15.000</div></div>
+        <div class="price-row"><div class="pr-name">Neutralização</div><div class="pr-val">¥ 20.000</div></div>
+        <div class="price-row"><div class="pr-name">Lábios</div><div class="pr-val">¥ 25.000</div></div>
+        <div class="price-row"><div class="pr-name">Lábios com retoque</div><div class="pr-val">¥ 35.000</div></div>
+      </div>
+
+      <div class="price-card">
+        <h3>Depilação com Cera Quente</h3>
+        <div class="pc-sub">Corporal e facial</div>
+        <div class="price-row"><div class="pr-name">Virilha</div><div class="pr-val">¥ 4.000</div></div>
+        <div class="price-row"><div class="pr-name">Virilha + clareamento</div><div class="pr-val">¥ 7.000</div></div>
+        <div class="price-row"><div class="pr-name">Axila</div><div class="pr-val">¥ 2.000</div></div>
+        <div class="price-row"><div class="pr-name">Axila + clareamento</div><div class="pr-val">¥ 4.500</div></div>
+        <div class="price-row"><div class="pr-name">Braço</div><div class="pr-val">¥ 3.500</div></div>
+        <div class="price-row"><div class="pr-name">Meio braço</div><div class="pr-val">¥ 3.500</div></div>
+        <div class="price-row"><div class="pr-name">Pernas</div><div class="pr-val">¥ 4.500</div></div>
+        <div class="price-row"><div class="pr-name">Meia perna</div><div class="pr-val">¥ 4.000</div></div>
+        <div class="price-row"><div class="pr-name">Nariz</div><div class="pr-val">¥ 1.500</div></div>
+        <div class="price-row"><div class="pr-name">Orelha</div><div class="pr-val">¥ 2.000</div></div>
+        <div class="price-row"><div class="pr-name">Barriga</div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Costas</div><div class="pr-val">¥ 6.000</div></div>
+        <div class="price-row"><div class="pr-name">Depilação, esfoliação e hidratação com máscara</div><div class="pr-val">¥ 1.500 a 3.500</div></div>
+        <div class="price-row"><div class="pr-name">Depilação facial com cera</div><div class="pr-val">¥ 5.500</div></div>
+        <div class="price-row"><div class="pr-name">Depilação facial com cera + sobrancelha</div><div class="pr-val">¥ 7.500</div></div>
+      </div>
+
+    </div>
+
+    <div class="pay-note">
+      <div class="pn-title">Formas de pagamento</div>
+      <p>O pagamento com cartão de crédito tem acréscimo de 3,5%. Podemos definir pacotes e combos no momento do agendamento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow center" style="color:var(--gold-light)">Seu momento de cuidado</span>
+    <h2>Pronta para <em>cuidar de você?</em></h2>
+    <p>Entre em contato comigo pelo WhatsApp para agendar seu horário ou conversar sobre o tratamento mais adequado às suas necessidades.</p>
+    <a href="https://wa.me/817083820592?text=Ol%C3%A1%2C%20Ana!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn gold" target="_blank">Agendar pelo WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">Ana <span>Beauty</span></div>
+    <div class="foot-bottom">
+      © 2026 Ana Beauty Salon · Iharacho 23, Toyohashi, Aichi · Site por <a href="https://instagram.com/byvick_sol" target="_blank">By Vick Studio</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/817083820592?text=Ol%C3%A1%2C%20Ana!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.738-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Beauty Salon | Estética e Terapias Holísticas em Toyohashi</title>
+<meta name="description" content="Ana Beauty Salon em Toyohashi, Aichi. Estética facial e corporal aliada às terapias holísticas da medicina oriental: acupuntura, auriculoterapia, reflexologia e mais.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F1E9;
+    --cream-2:#EFE7DB;
+    --ink:#2B2520;
+    --wine:#4A2A33;
+    --wine-soft:#6B4049;
+    --gold:#B38B59;
+    --gold-light:#CBA978;
+    --blush:#EADCD4;
+    --sage:#5F6B54;
+    --line:rgba(179,139,89,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    font-weight:300;
+    line-height:1.75;
+    letter-spacing:.2px;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.15;letter-spacing:.5px}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+  .eyebrow{
+    font-family:'Jost',sans-serif;font-weight:400;font-size:12px;
+    letter-spacing:4px;text-transform:uppercase;color:var(--gold);
+    display:inline-block;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin-right:14px}
+  .eyebrow.center::after{content:"";display:inline-block;width:34px;height:1px;background:var(--gold);vertical-align:middle;margin-left:14px}
+  .section{padding:120px 0}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .btn{
+    display:inline-block;font-family:'Jost',sans-serif;font-weight:400;
+    font-size:13px;letter-spacing:2.5px;text-transform:uppercase;
+    padding:17px 38px;border:1px solid var(--wine);background:var(--wine);color:var(--cream);
+    transition:.4s;cursor:pointer;
+  }
+  .btn:hover{background:transparent;color:var(--wine)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn.gold:hover{background:transparent;color:var(--gold)}
+  .btn.ghost{background:transparent;color:var(--wine)}
+  .btn.ghost:hover{background:var(--wine);color:var(--cream)}
+
+  .ph{
+    position:relative;background:
+      repeating-linear-gradient(45deg,rgba(234,220,212,.5),rgba(234,220,212,.5) 14px,rgba(239,231,219,.6) 14px,rgba(239,231,219,.6) 28px);
+    border:1.5px dashed var(--gold);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px;gap:8px;border-radius:3px;
+  }
+  .ph .ph-tag{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .ph .ph-note{font-size:13px;color:var(--wine-soft);max-width:300px;font-weight:300;line-height:1.5}
+  .ph .ph-ico{font-size:30px;opacity:.6;margin-bottom:4px}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;padding:26px 0;transition:.4s}
+  header.scrolled{background:rgba(246,241,233,.95);backdrop-filter:blur(8px);padding:16px 0;box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:2px;color:var(--wine)}
+  .logo span{color:var(--gold);font-style:italic}
+  .logo small{display:block;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-top:-2px;font-weight:400}
+  .nav-links{display:flex;gap:38px;align-items:center}
+  .nav-links a{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:400;position:relative;color:var(--ink)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:.35s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{padding:12px 26px;border:1px solid var(--gold);color:var(--wine);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;transition:.4s}
+  .nav-cta:hover{background:var(--gold);color:#fff}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:26px;height:1.5px;background:var(--wine);transition:.3s}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(120deg,#efe3da 0%,#e7d5cd 55%,#d9c3bd 100%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 30%,rgba(179,139,89,.18),transparent 55%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-content{max-width:680px}
+  .hero h1{font-size:clamp(46px,7vw,92px);color:var(--wine);margin:10px 0 24px}
+  .hero h1 em{color:var(--gold);font-weight:400}
+  .hero p.lead{font-size:18px;max-width:520px;color:var(--wine-soft);margin-bottom:40px;font-weight:300}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--wine-soft);text-align:center}
+  .hero-scroll::after{content:"";display:block;width:1px;height:40px;background:var(--gold);margin:12px auto 0;animation:drop 2s infinite}
+  @keyframes drop{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+  .trust{background:var(--wine);color:var(--cream);padding:30px 0}
+  .trust .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:24px;text-align:center}
+  .trust .t-item{display:flex;flex-direction:column}
+  .trust .t-num{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold-light)}
+  .trust .t-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-top:2px}
+
+  /* SOBRE */
+  .about{background:var(--cream)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .about-photo{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;box-shadow:0 30px 60px -20px rgba(74,42,51,.35)}
+  .note{font-size:12.5px;line-height:1.65;color:var(--gold);font-style:italic;border-left:2px solid var(--line);padding-left:14px;margin-top:24px}
+  .note b{font-style:normal;font-weight:500;letter-spacing:1px;text-transform:uppercase;font-size:11px;color:var(--gold)}
+  .about h2{font-size:clamp(34px,4.5vw,54px);color:var(--wine);margin-bottom:26px}
+  .about h2 em{color:var(--gold)}
+  .about .sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--gold);margin-top:30px}
+  .about .sig small{display:block;font-family:'Jost',sans-serif;font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--wine-soft);margin-top:4px}
+
+  /* SERVIÇOS */
+  .services{background:var(--cream-2);text-align:center}
+  .services .head{max-width:620px;margin:0 auto 70px}
+  .services h2{font-size:clamp(34px,4.5vw,54px);color:var(--wine);margin-bottom:18px}
+  .services .head p{color:var(--wine-soft)}
+  .cat-title{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--wine);text-align:left;margin:0 0 6px;display:flex;align-items:center;gap:16px}
+  .cat-title::before{content:"";width:30px;height:1px;background:var(--gold)}
+  .cat-sub{text-align:left;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:34px;padding-left:46px}
+  .svc-cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;text-align:left;margin-top:10px}
+  .svc-list{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+  .svc-item{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:.3s}
+  .svc-item:hover{padding-left:8px;color:var(--gold)}
+  .svc-item span{font-size:15px}
+  .svc-item .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+  /* VÍDEO */
+  .video{background:var(--wine);color:var(--cream);text-align:center}
+  .video h2{font-size:clamp(32px,4.5vw,50px);margin-bottom:16px;color:var(--cream)}
+  .video h2 em{color:var(--gold-light)}
+  .video .head p{color:rgba(246,241,233,.7);max-width:560px;margin:0 auto 56px}
+  .video-player{display:block;margin:0 auto;width:100%;max-width:360px;aspect-ratio:478/850;border-radius:14px;background:#000;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);object-fit:cover}
+
+  /* GALERIA */
+  .gallery{background:var(--cream)}
+  .gallery .head{text-align:center;max-width:620px;margin:0 auto 60px}
+  .gallery h2{font-size:clamp(34px,4.5vw,54px);color:var(--wine);margin-bottom:16px}
+  .gallery .head p{color:var(--wine-soft)}
+  .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .gal-grid .ph{aspect-ratio:3/4}
+  .reel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .reel{position:relative;aspect-ratio:9/16;border:none;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background-size:cover;background-position:center;box-shadow:0 18px 40px -22px rgba(74,42,51,.55);transition:.4s}
+  .reel:hover{transform:translateY(-5px);box-shadow:0 26px 50px -22px rgba(74,42,51,.6)}
+  .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,37,32,.4),transparent 55%)}
+  .reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:54px;height:54px;border-radius:50%;background:rgba(246,241,233,.92);display:flex;align-items:center;justify-content:center;transition:.3s}
+  .reel:hover .reel-play{background:var(--gold)}
+  .reel-play::after{content:"";border-left:16px solid var(--wine);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;transition:.3s}
+  .reel:hover .reel-play::after{border-left-color:#fff}
+  .reel-lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,16,14,.93);display:none;align-items:center;justify-content:center;padding:30px}
+  .reel-lightbox.open{display:flex}
+  .reel-lightbox video{max-height:88vh;max-width:min(94vw,430px);width:auto;border-radius:14px;background:#000}
+  .reel-close{position:absolute;top:22px;right:30px;font-size:42px;color:var(--cream);cursor:pointer;line-height:1;z-index:3}
+
+  /* VALORES (teaser) */
+  .pricing{background:var(--cream-2);text-align:center}
+  .pricing .head{max-width:620px;margin:0 auto 56px}
+  .pricing h2{font-size:clamp(34px,4.5vw,54px);color:var(--wine);margin-bottom:16px}
+  .pricing .head p{color:var(--wine-soft)}
+  .price-teaser{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .pt-item{background:var(--cream);border:1px solid var(--line);padding:38px 26px;transition:.4s}
+  .pt-item:hover{background:#fff;transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(74,42,51,.4)}
+  .pt-cat{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--wine);margin-bottom:10px}
+  .pt-from{display:block;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+
+  /* DEPOIMENTOS */
+  .testi{background:var(--wine);color:var(--cream);text-align:center}
+  .testi h2{font-size:clamp(34px,4.5vw,54px);color:var(--cream);margin-bottom:16px}
+  .testi h2 em{color:var(--gold-light)}
+  .testi .head p{color:rgba(246,241,233,.7);max-width:560px;margin:0 auto 58px}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .testi-card{border:1px dashed var(--gold-light);padding:40px 32px;text-align:left;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:18px;min-height:280px}
+  .testi-card .stars{color:var(--gold-light);letter-spacing:4px;font-size:16px}
+  .testi-card .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.5;color:var(--cream);flex:1}
+  .testi-card .who{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
+  .testi-card .ph-mini{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(203,169,120,.9);border-top:1px solid rgba(203,169,120,.3);padding-top:14px}
+  .google-badge{display:inline-flex;align-items:center;gap:12px;margin-top:50px;font-size:14px;color:rgba(246,241,233,.85)}
+  .google-badge b{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold-light)}
+  .google-badge .gstars{color:var(--gold-light);letter-spacing:3px}
+
+  /* LOCALIZAÇÃO */
+  .location{background:var(--cream)}
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+  .loc-info{padding:64px 56px}
+  .loc-info h2{font-size:clamp(32px,4vw,48px);color:var(--wine);margin-bottom:30px}
+  .loc-block{margin-bottom:28px}
+  .loc-block .lb-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .loc-block .lb-text{font-size:16px;color:var(--ink)}
+  .hours-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;max-width:320px}
+  .hours-row:last-child{border-bottom:none}
+  .hours-row .hr-day{color:var(--wine-soft)}
+  .hours-row .hr-time{color:var(--ink)}
+  .loc-map{min-height:440px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#e9ded2,#ddcdc4);overflow:hidden;transition:.4s}
+  .loc-map::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(179,139,89,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(179,139,89,.18) 1px,transparent 1px);background-size:46px 46px}
+  .loc-map:hover{filter:brightness(1.03)}
+  .loc-map .map-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px}
+  .loc-map .pin{width:56px;height:56px;border-radius:50% 50% 50% 0;background:var(--wine);transform:rotate(-45deg);box-shadow:0 10px 24px rgba(74,42,51,.3);position:relative}
+  .loc-map .pin::after{content:"";position:absolute;top:17px;left:17px;width:22px;height:22px;border-radius:50%;background:var(--gold-light)}
+  .loc-map .map-addr{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--wine);margin-top:6px}
+
+  /* CTA FINAL */
+  .final{background:linear-gradient(135deg,var(--blush),var(--cream-2));text-align:center}
+  .final h2{font-size:clamp(38px,5.5vw,70px);color:var(--wine);margin-bottom:22px;line-height:1.1}
+  .final h2 em{color:var(--gold);font-style:italic}
+  .final p{font-size:18px;color:var(--wine-soft);max-width:520px;margin:0 auto 42px}
+  .final-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--cream);padding:70px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:50px;border-bottom:1px solid rgba(246,241,233,.12)}
+  .foot-logo{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:2px}
+  .foot-logo span{color:var(--gold-light);font-style:italic}
+  .foot-logo small{display:block;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold-light);margin-top:2px}
+  .foot-grid p{font-size:14px;color:rgba(246,241,233,.65);margin-top:18px;max-width:300px}
+  .foot-col h4{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;font-weight:400}
+  .foot-col a{display:block;font-size:14px;color:rgba(246,241,233,.75);margin-bottom:12px;transition:.3s}
+  .foot-col a:hover{color:var(--gold-light)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:26px;font-size:12px;color:rgba(246,241,233,.5)}
+  .foot-bottom a{color:var(--gold-light)}
+
+  .wa-float{position:fixed;bottom:26px;right:26px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.3s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  @media(max-width:900px){
+    .section{padding:80px 0}
+    .about-grid,.svc-cols,.loc-grid{grid-template-columns:1fr;gap:40px}
+    .loc-info{padding:48px 32px}
+    .svc-list{grid-template-columns:1fr}
+    .gal-grid,.testi-grid,.price-teaser{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr;gap:34px}
+    .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:74%;max-width:320px;background:var(--cream);flex-direction:column;justify-content:center;gap:30px;transition:.4s;box-shadow:-10px 0 40px rgba(0,0,0,.1);z-index:120}
+    .nav-links.open{right:0}
+    .burger{display:flex;z-index:130}
+    .burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 22px}
+    .gal-grid,.testi-grid,.price-teaser{grid-template-columns:1fr}
+    .hero-ctas,.final-ctas{flex-direction:column}
+    .btn{text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo">Ana <span>Beauty</span><small>Estética e Terapias</small></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Galeria</a>
+      <a href="valores.html">Valores</a>
+      <a href="#localizacao">Localização</a>
+      <a href="https://wa.me/817083820592?text=Ol%C3%A1%2C%20Ana!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="nav-cta" target="_blank">Agendar</a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-content reveal">
+      <span class="eyebrow">Toyohashi · Aichi · Japão</span>
+      <h1>Beleza, equilíbrio e <em>bem-estar</em> em um só lugar</h1>
+      <p class="lead">No Ana Beauty, combino a estética facial e corporal com as terapias holísticas da medicina oriental. Meu propósito é oferecer um cuidado que valorize sua beleza e o seu bem-estar.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/817083820592?text=Ol%C3%A1%2C%20Ana!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn gold" target="_blank">Agendar meu horário</a>
+        <a href="#servicos" class="btn ghost">Ver tratamentos</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Role para descobrir</div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="t-item"><span class="t-num">4,7★</span><span class="t-lbl">Avaliação no Google</span></div>
+    <div class="t-item"><span class="t-num">40+</span><span class="t-lbl">Tratamentos e terapias</span></div>
+    <div class="t-item"><span class="t-num">7 dias</span><span class="t-lbl">Atendimento por semana</span></div>
+    <div class="t-item"><span class="t-num">100%</span><span class="t-lbl">Cuidado personalizado</span></div>
+  </div>
+</section>
+
+<section class="section about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <img src="ana.png" alt="Ana, do Ana Beauty Salon">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Quem cuida de você</span>
+      <h2>Prazer, eu sou a <em>Ana</em></h2>
+      <p style="margin-bottom:20px;color:var(--wine-soft)">
+        Encontrei no cuidado com as pessoas a minha profissão e a minha paixão. No Ana Beauty, uno a estética à medicina oriental com um olhar atento à sua pele, ao seu corpo e ao seu bem-estar.
+      </p>
+      <p style="color:var(--wine-soft)">
+        Em cada atendimento, procuro compreender suas necessidades e respeitar o seu ritmo. Acredito em um cuidado que une técnica, delicadeza e atenção aos detalhes, para que você se sinta acolhida e confiante.
+      </p>
+      <div class="sig">Ana Beauty Salon<small>Estética e Terapias Holísticas</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="servicos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow center">Minha especialidade</span>
+      <h2>Tratamentos e Terapias</h2>
+      <p>Reúno técnicas de estética e terapias holísticas para oferecer um atendimento personalizado, respeitando as necessidades da sua pele, do seu corpo e do seu bem-estar.</p>
+    </div>
+    <div class="svc-cols">
+      <div class="reveal">
+        <h3 class="cat-title">Estética Facial e Corporal</h3>
+        <div class="cat-sub">Cuidado com a sua beleza</div>
+        <div class="svc-list">
+          <div class="svc-item"><span>Limpeza de pele</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Tratamento para acne</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Microagulhamento</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Lifting facial</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Hidratação facial</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Design de sobrancelhas</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Micropigmentação</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Depilação</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Lash lifting</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Massagem modeladora</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Drenagem linfática</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Head Spa</span><span class="dot"></span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="cat-title">Terapias Holísticas</h3>
+        <div class="cat-sub">Medicina oriental e bem-estar</div>
+        <div class="svc-list">
+          <div class="svc-item"><span>Acupuntura</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Auriculoterapia</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Reflexologia podal</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Moxabustão</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Massoterapia</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Terapias integrativas</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Tratamento de dores</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Alívio de tensões</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Cuidados femininos</span><span class="dot"></span></div>
+          <div class="svc-item"><span>Autocuidado</span><span class="dot"></span></div>
+        </div>
+        <p style="font-size:13px;color:var(--wine-soft);font-style:italic;margin-top:26px;padding-left:2px">
+          Também ofereço workshops e cursos de autocuidado e medicina oriental.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section video">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow center">Meu espaço</span>
+      <h2>Por dentro do <em>Ana Beauty</em></h2>
+      <p>Convido você a conhecer o espaço onde realizo meus atendimentos, preparado para receber você com conforto e tranquilidade.</p>
+    </div>
+    <video class="video-player reveal" controls playsinline preload="metadata" poster="ana-video-poster.jpg">
+      <source src="ana-video.mp4" type="video/mp4">
+      Seu navegador não oferece suporte à reprodução de vídeos.
+    </video>
+  </div>
+</section>
+
+<section class="section gallery" id="resultados">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow center">Meu trabalho</span>
+      <h2>Galeria Ana Beauty</h2>
+      <p>Convido você a conhecer um pouco do meu trabalho, das minhas técnicas e do cuidado que dedico a cada atendimento.</p>
+    </div>
+    <div class="reel-grid reveal">
+      <button class="reel" data-src="reel-1.mp4" style="background-image:url('reel-1.jpg')" aria-label="Assistir ao vídeo 1"><span class="reel-play"></span></button>
+      <button class="reel" data-src="reel-2.mp4" style="background-image:url('reel-2.jpg')" aria-label="Assistir ao vídeo 2"><span class="reel-play"></span></button>
+      <button class="reel" data-src="reel-3.mp4" style="background-image:url('reel-3.jpg')" aria-label="Assistir ao vídeo 3"><span class="reel-play"></span></button>
+      <button class="reel" data-src="reel-4.mp4" style="background-image:url('reel-4.jpg')" aria-label="Assistir ao vídeo 4"><span class="reel-play"></span></button>
+      <button class="reel" data-src="reel-5.mp4" style="background-image:url('reel-5.jpg')" aria-label="Assistir ao vídeo 5"><span class="reel-play"></span></button>
+      <button class="reel" data-src="reel-6.mp4" style="background-image:url('reel-6.jpg')" aria-label="Assistir ao vídeo 6"><span class="reel-play"></span></button>
+      <button class="reel" data-src="reel-7.mp4" style="background-image:url('reel-7.jpg')" aria-label="Assistir ao vídeo 7"><span class="reel-play"></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="valores">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow center">Investimento</span>
+      <h2>Valores</h2>
+      <p>Ofereço mais de 40 tratamentos e procedimentos, entre estética facial e corporal, terapias, micropigmentação e depilação. Conheça os valores e encontre o cuidado ideal para você.</p>
+    </div>
+    <div class="price-teaser reveal">
+      <div class="pt-item"><span class="pt-cat">Estética facial</span><span class="pt-from">a partir de ¥ 2.500</span></div>
+      <div class="pt-item"><span class="pt-cat">Massagens e tratamentos corporais</span><span class="pt-from">a partir de ¥ 4.000</span></div>
+      <div class="pt-item"><span class="pt-cat">Micropigmentação</span><span class="pt-from">a partir de ¥ 15.000</span></div>
+      <div class="pt-item"><span class="pt-cat">Depilação</span><span class="pt-from">a partir de ¥ 1.500</span></div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:50px">
+      <a href="valores.html" class="btn gold">Ver tabela completa de valores</a>
+    </div>
+  </div>
+</section>
+
+<section class="section location" id="localizacao">
+  <div class="wrap">
+    <div class="head reveal" style="text-align:center;max-width:620px;margin:0 auto 50px">
+      <span class="eyebrow center">Onde me encontrar</span>
+      <h2 style="font-size:clamp(34px,4.5vw,54px);color:var(--wine)">Espero por você</h2>
+    </div>
+    <div class="loc-grid reveal">
+      <div class="loc-info">
+        <div class="loc-block">
+          <div class="lb-label">Endereço</div>
+          <div class="lb-text">Iharacho 23, Toyohashi, Aichi<br>〒440-0025 · Japão<br><small style="color:var(--wine-soft)">(próximo ao Pachinko Bonbon)</small></div>
+        </div>
+        <div class="loc-block">
+          <div class="lb-label">Contato</div>
+          <div class="lb-text"><a href="tel:+817083820592" style="border-bottom:1px solid var(--line)">+81 70-8382-0592</a></div>
+        </div>
+        <div class="loc-block">
+          <div class="lb-label">Horários de atendimento</div>
+          <div style="margin-top:12px">
+            <div class="hours-row"><span class="hr-day">Segunda</span><span class="hr-time">9h – 19h</span></div>
+            <div class="hours-row"><span class="hr-day">Terça</span><span class="hr-time">9h – 17h</span></div>
+            <div class="hours-row"><span class="hr-day">Quarta</span><span class="hr-time">9h – 15h</span></div>
+            <div class="hours-row"><span class="hr-day">Quinta</span><span class="hr-time">9h – 19h</span></div>
+            <div class="hours-row"><span class="hr-day">Sexta</span><span class="hr-time">9h – 19h</span></div>
+            <div class="hours-row"><span class="hr-day">Sábado</span><span class="hr-time">9h – 19h</span></div>
+            <div class="hours-row"><span class="hr-day">Domingo</span><span class="hr-time">9h – 17h</span></div>
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/CLjk964pvJLpXZUW7" target="_blank" class="btn" style="margin-top:14px">Traçar rota</a>
+      </div>
+      <a class="loc-map" href="https://maps.app.goo.gl/CLjk964pvJLpXZUW7" target="_blank" title="Abrir no Google Maps">
+        <div class="map-inner">
+          <div class="pin"></div>
+          <div class="map-addr">Iharacho 23, Toyohashi</div>
+          <span class="btn gold" style="pointer-events:none">Abrir no Google Maps</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="wrap reveal">
+    <h2>Seu momento de <em>cuidar de você</em><br>começa aqui</h2>
+    <p>Será um prazer receber você no Ana Beauty. Entre em contato comigo pelo WhatsApp para agendar seu momento de cuidado.</p>
+    <div class="final-ctas">
+      <a href="https://wa.me/817083820592?text=Ol%C3%A1%2C%20Ana!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn gold" target="_blank">Agendar pelo WhatsApp</a>
+      <a href="https://instagram.com/anabeautysalon.jp" class="btn ghost" target="_blank">Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Ana <span>Beauty</span><small>Estética e Terapias</small></div>
+        <p>Uno estética e terapias holísticas para cuidar da sua beleza e do seu bem-estar, em Toyohashi, Aichi.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#resultados">Galeria</a>
+        <a href="valores.html">Valores</a>
+        <a href="#localizacao">Localização</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/817083820592" target="_blank">WhatsApp</a>
+        <a href="https://instagram.com/anabeautysalon.jp" target="_blank">@anabeautysalon.jp</a>
+        <a href="tel:+817083820592">+81 70-8382-0592</a>
+        <a href="https://maps.app.goo.gl/CLjk964pvJLpXZUW7" target="_blank">Iharacho 23, Toyohashi</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ana Beauty Salon · Todos os direitos reservados</span>
+      <span>Site criado por <a href="https://instagram.com/byvick_sol" target="_blank">By Vick Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="reel-lightbox" id="reelLightbox">
+  <span class="reel-close" id="reelClose">&times;</span>
+  <video id="reelVideo" controls playsinline></video>
+</div>
+
+<a class="wa-float" href="https://wa.me/817083820592?text=Ol%C3%A1%2C%20Ana!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.738-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  const header=document.getElementById('header');
+  window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>40)});
+  const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+  burger.addEventListener('click',()=>{burger.classList.toggle('open');navLinks.classList.toggle('open')});
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');navLinks.classList.remove('open')}));
+  const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const lb=document.getElementById('reelLightbox'),lbv=document.getElementById('reelVideo');
+  document.querySelectorAll('.reel').forEach(r=>r.addEventListener('click',()=>{lbv.src=r.dataset.src;lb.classList.add('open');lbv.play()}));
+  function closeLb(){lb.classList.remove('open');lbv.pause();lbv.removeAttribute('src');lbv.load()}
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='reelClose')closeLb()});
+  document.getElementById('reelClose').addEventListener('click',closeLb);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+</script>
+</body>
+</html>
